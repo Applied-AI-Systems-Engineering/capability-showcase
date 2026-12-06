@@ -55,9 +55,27 @@ jobs:
       - name: Execute isolated synthetic workflows
         run: python3 .github/scripts/verify_n8n.py
 
+  scoped-workflow:
+    name: Scoped workflow tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read public source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Test scope, repair and replay behavior
+        run: python -m unittest discover -s scoped-workflow -p 'test_*.py' -v
+      - name: Run the disconnected example
+        run: python scoped-workflow/workflow.py
+
   distribution:
     name: Verified public distribution
-    needs: [langgraph, n8n]
+    needs: [langgraph, n8n, scoped-workflow]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

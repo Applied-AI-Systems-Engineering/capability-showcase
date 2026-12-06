@@ -7,7 +7,7 @@ import zipfile
 
 root = Path(__file__).resolve().parents[2]
 paths = [root / name for name in ("README.md", "AGENTS.md", "SECURITY.md", "capabilities.json")]
-for folder in ("langgraph", "n8n"):
+for folder in ("langgraph", "n8n", "scoped-workflow"):
     paths.extend(path for path in (root / folder).rglob("*") if path.is_file() and path.suffix in (".py", ".json", ".md", ".txt"))
 paths.extend(root / name for name in (
     ".github/workflows/verify.yml",

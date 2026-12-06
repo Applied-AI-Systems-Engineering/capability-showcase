@@ -42,6 +42,22 @@
       ],
       "status": "disabled-templates",
       "runtime_verified": false
+    },
+    {
+      "id": "scoped-review-repair",
+      "documentation": "scoped-workflow/README.md",
+      "source": [
+        "scoped-workflow/workflow.py",
+        "scoped-workflow/test_workflow.py"
+      ],
+      "verification": {
+        "workflow": ".github/workflows/verify.yml",
+        "job": "Scoped workflow tests",
+        "type": "deterministic-runtime",
+        "external_network": false
+      },
+      "live_inference": false,
+      "provider_integration": false
     }
   ]
 }
